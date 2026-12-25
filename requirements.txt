@@ -1,4 +1,4 @@
-numpy
-matplotlib
-transformers
-torch
+numpy==2.5.4
+matplotlib==3.11.2
+torch==2.15.0
+transformers==5.27.1

@@ -28,6 +28,9 @@ def multi_head_attention(X):
         scores = (Q @ K.T) / np.sqrt(head_dim)
 
         weights = softmax(scores)
+        # Verify that each query's attention weights sum to 1.
+        assert np.allclose(weights.sum(axis=1), 1.0), \
+            "Attention weights must sum to 1 for every row."
 
         head_output = weights @ V
 

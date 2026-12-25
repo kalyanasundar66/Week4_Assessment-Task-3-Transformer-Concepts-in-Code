@@ -74,7 +74,10 @@ def plot_positional_encoding():
 
     print(f"\nVisualization saved successfully: {output_path}")
 
-    plt.show()
+    # Display the plot without blocking the remaining execution.
+    plt.show(block=False)
+    plt.pause(2)
+    plt.close()
 
     return encoding
 

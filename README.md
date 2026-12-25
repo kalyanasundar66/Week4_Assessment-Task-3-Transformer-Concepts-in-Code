@@ -7,7 +7,7 @@
 
 ## 1. Project Overview
 
-This project demonstrates the fundamental concepts behind Transformer architecture through practical Python implementations.
+This project demonstrates fundamental concepts behind Transformer architecture through practical Python implementations.
 
 It explores how self-attention calculates relationships between tokens, how multi-head attention creates multiple attention representations, and how positional encoding provides sequence-order information.
 
@@ -46,7 +46,7 @@ This project demonstrates important Transformer concepts, implements attention m
 | PyTorch | Deep learning framework |
 | BERT | Masked language prediction |
 | GPT-2 | Text generation |
-| Git and GitHub | Version control and project submission |
+| Git and GitHub | Version control |
 
 ## 4. Project Structure
 
@@ -62,7 +62,8 @@ Transformer-Concepts-in-Code/
 │
 ├── outputs/
 │   ├── .gitkeep
-│   └── positional_encoding.png
+│   ├── positional_encoding.png
+│   └── huggingface_output.txt
 │
 ├── main.py
 ├── requirements.txt
@@ -79,8 +80,8 @@ Transformer-Concepts-in-Code/
 | `src/multi_head_attention.py` | Implements two-head attention and output projection |
 | `src/positional_encoding.py` | Generates and visualizes sinusoidal positional encoding |
 | `src/huggingface_examples.py` | Demonstrates BERT and GPT-2 |
-| `requirements.txt` | Contains project dependencies |
-| `outputs/` | Stores generated visualization |
+| `requirements.txt` | Contains pinned project dependencies |
+| `outputs/` | Stores generated visualization and execution evidence |
 
 ## 5. Implementation Details
 
@@ -96,19 +97,19 @@ The implementation uses three matrices:
 
 #### Mathematical Formula
 
-**Step 1: Calculate attention scores**
+Step 1: Calculate attention scores.
 
 ```text
 Scores = Q × Kᵀ / √d
 ```
 
-**Step 2: Apply row-wise softmax**
+Step 2: Apply row-wise softmax.
 
 ```text
 Attention Weights = Softmax(Scores)
 ```
 
-**Step 3: Calculate attention output**
+Step 3: Calculate attention output.
 
 ```text
 Output = Attention Weights × V
@@ -121,17 +122,6 @@ Where:
 - `V` represents the Value matrix.
 - `Kᵀ` represents the transpose of the Key matrix.
 - `d` represents the dimension of the Query and Key vectors.
-
-#### Implementation
-
-The implementation uses:
-
-- A sample input matrix containing four tokens.
-- Query, Key, and Value projection matrices.
-- Scaled dot-product attention.
-- Numerically stable row-wise softmax.
-- Attention output calculation.
-- Verification that every attention row sums to 1.
 
 #### Observed Output
 
@@ -156,8 +146,6 @@ Each row sums to 1.0 because softmax converts the attention scores into probabil
 
 #### Understanding the Attention Matrix
 
-The 4 × 4 attention matrix represents how each token attends to all four tokens in the input sequence.
-
 - Each row represents the attention distribution of one query token.
 - Each column represents a key token receiving attention.
 - Higher values indicate stronger attention between the corresponding query and key.
@@ -177,12 +165,13 @@ This project implements two attention heads.
 1. Create separate Query, Key, and Value projection matrices for each head.
 2. Calculate scaled dot-product attention independently.
 3. Apply softmax to each attention score matrix.
-4. Calculate the output of each attention head.
-5. Concatenate the two attention outputs.
-6. Apply an output projection matrix.
-7. Verify the concatenated and final output shapes.
+4. Verify that every row in each head's attention matrix sums to 1.0.
+5. Calculate the output of each attention head.
+6. Concatenate the two attention outputs.
+7. Apply an output projection matrix.
+8. Verify the concatenated and final output shapes.
 
-#### Output Shapes
+#### Observed Output Shapes
 
 Each attention head produces an output of shape:
 
@@ -202,11 +191,16 @@ After output projection:
 FINAL OUTPUT: (4, 4)
 ```
 
+Both attention heads passed the row-sum validation using:
+
+```python
+assert np.allclose(weights.sum(axis=1), 1.0), \
+    "Attention weights must sum to 1 for every row."
+```
+
 #### Shape Verification
 
 ```text
-SHAPE VERIFICATION:
-
 Concatenated Output: (4, 8)
 Final Output: (4, 4)
 
@@ -244,8 +238,6 @@ Where:
 - `pos` represents the token position.
 - `i` represents the index of the sine/cosine dimension pair.
 - `d_model` represents the embedding dimension.
-- `2i` represents an even embedding dimension.
-- `2i+1` represents the corresponding odd embedding dimension.
 
 #### Implementation Configuration
 
@@ -261,20 +253,21 @@ The generated heatmap displays positional encoding values across token positions
 
 ![Sinusoidal Positional Encoding](outputs/positional_encoding.png)
 
-**Visualization observations:**
+Visualization observations:
 
 - X-axis represents embedding dimensions.
 - Y-axis represents token positions.
 - Colors represent sinusoidal encoding values.
 - Different dimensions have different frequencies.
 - Sine and cosine functions create distinct positional patterns.
-- Lower-frequency dimensions change more slowly across positions, while higher-frequency dimensions change more rapidly.
 
 The visualization is saved as:
 
 ```text
 outputs/positional_encoding.png
 ```
+
+The image is saved relative to the project root, making the output path independent of the terminal's current working directory.
 
 ### 5.4 Hugging Face BERT – Fill-Mask
 
@@ -336,9 +329,25 @@ Artificial intelligence can help businesses to better understand their customers
 "We're seeing a lot of companies that are looking to automate their processes," said Mark Karpeles, chief executive of the company
 ```
 
-The generated output demonstrates how GPT-2 continues a text sequence based on the supplied prompt.
+#### Important Hallucination Observation
 
-The exact generated text may vary depending on the model version and generation settings.
+**Note: this quote and attribution are invented by GPT-2. It is an example of hallucination, a key LLM limitation.**
+
+GPT-2 generates text based on learned language patterns. It does not automatically verify whether a generated quotation, person, or attribution is genuine.
+
+This demonstrates why LLM-generated information must be fact-checked before being used in business applications or published as factual information.
+
+#### Saved Execution Evidence
+
+The BERT and GPT-2 execution output is saved in:
+
+```text
+outputs/huggingface_output.txt
+```
+
+This file provides evidence of the model execution without requiring reviewers to download the pretrained models and execute the examples again.
+
+The first execution downloads the pretrained model weights and tokenizer files. Subsequent executions can use the local Hugging Face cache.
 
 ## 6. Encoder-Only vs Decoder-Only Models
 
@@ -358,7 +367,7 @@ The exact generated text may vary depending on the model version and generation 
 - Git.
 - Internet connection for downloading pretrained Hugging Face models.
 
-The project was successfully executed in a Python 3.14 virtual environment.
+The project was tested in the Python virtual environment used for development.
 
 ### Step 1: Clone the Repository
 
@@ -390,9 +399,6 @@ Windows PowerShell:
 
 ```bash
 python -m pip install --upgrade pip
-```
-
-```bash
 pip install -r requirements.txt
 ```
 
@@ -421,18 +427,17 @@ This executes:
 
 1. BERT fill-mask prediction.
 2. GPT-2 text generation.
-
-The first execution downloads the pretrained model weights and tokenizer files. Subsequent executions can use the local Hugging Face cache.
+3. A printed warning explaining the GPT-2 hallucination example.
 
 ## 9. Requirements File
 
-The project dependencies are:
+The project uses pinned dependency versions from the working development environment.
 
 ```text
-numpy
-matplotlib
-transformers
-torch
+numpy==2.5.4
+matplotlib==3.11.2
+torch==2.15.0
+transformers==5.27.1
 ```
 
 Install all dependencies using:
@@ -441,7 +446,22 @@ Install all dependencies using:
 pip install -r requirements.txt
 ```
 
-## 10. Expected Project Results
+## 10. Reproducibility and Validation
+
+Fixed random seeds are used in the attention implementations to make the randomly generated projection matrices reproducible.
+
+Validation includes:
+
+- Single-head attention row sums.
+- Independent row-sum assertions for both multi-head attention heads.
+- Concatenated output shape verification.
+- Final output shape verification.
+- Positional encoding shape verification.
+- Saved positional encoding visualization.
+- Successful BERT fill-mask execution.
+- Successful GPT-2 text generation execution.
+
+## 11. Expected Project Results
 
 | Component | Expected result | Status |
 |---|---|---|
@@ -449,14 +469,16 @@ pip install -r requirements.txt
 | Softmax verification | Every row sums to 1.0 | Completed |
 | Attention output | Calculated using attention weights and V | Completed |
 | Multi-head attention | Two attention heads | Completed |
+| Head row-sum validation | Both heads validated | Completed |
 | Concatenation | Shape (4, 8) | Completed |
 | Output projection | Shape (4, 4) | Completed |
 | Positional encoding | Shape (10, 8) | Completed |
 | Visualization | Positional encoding heatmap | Completed |
 | BERT | Fill-mask predictions | Completed |
-| GPT-2 | Generated text | Completed |
+| GPT-2 | Generated text and hallucination warning | Completed |
+| Saved model output | `outputs/huggingface_output.txt` | Completed |
 
-## 11. Limitations
+## 12. Limitations
 
 - The attention implementations use randomly initialized projection matrices and are not trained neural network models.
 - The NumPy implementation demonstrates fundamental attention calculations rather than a complete Transformer architecture.
@@ -464,11 +486,12 @@ pip install -r requirements.txt
 - The positional encoding implementation uses fixed sequence length and embedding dimensions for the assignment.
 - BERT and GPT-2 are pretrained models, and their predictions or generated text may not always be factually correct.
 - GPT-2 generation depends on the prompt and generation configuration.
+- Generated quotations and attributions must be independently verified.
 - Downloading pretrained models requires an internet connection unless the models are already cached locally.
 - Transformers do not eliminate every limitation of RNNs or replace them in every application.
 - This project is an educational demonstration and is not intended for production deployment.
 
-## 12. Key Learnings
+## 13. Key Learnings
 
 Through this project, the following concepts were implemented and explored:
 
@@ -481,9 +504,11 @@ Through this project, the following concepts were implemented and explored:
 - Encoder-only and decoder-only architectures.
 - BERT masked language modeling.
 - GPT-2 autoregressive text generation.
+- LLM hallucinations and factual verification.
+- Reproducible numerical experiments.
 - Practical use of Hugging Face Transformers.
 
-## 13. Conclusion
+## 14. Conclusion
 
 This project demonstrates the fundamental building blocks of Transformer architecture through practical Python implementations.
 
@@ -491,9 +516,11 @@ Single-head and multi-head attention were implemented using NumPy, and positiona
 
 Pretrained BERT and GPT-2 models were also successfully executed using Hugging Face Transformers to demonstrate masked word prediction and text generation.
 
+The GPT-2 example illustrates an important limitation of LLMs: generated content can include fabricated quotations and attributions. Therefore, human verification is necessary before treating generated content as factual.
+
 The project provides a practical understanding of how Transformers process token relationships, represent positional information, and support modern Natural Language Processing applications.
 
-## 14. Author
+## 15. Author
 
 **Kalyana Sundar**
 

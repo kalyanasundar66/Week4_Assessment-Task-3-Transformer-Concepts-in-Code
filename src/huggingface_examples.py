@@ -1,8 +1,8 @@
+
 from transformers import pipeline
 
 
 def bert_fill_mask():
-
     print("\n========== BERT FILL-MASK ==========")
 
     fill_mask = pipeline(
@@ -17,7 +17,6 @@ def bert_fill_mask():
     print("\nInput:", sentence)
 
     for result in results[:3]:
-
         print(
             f"Prediction: {result['token_str']} | "
             f"Score: {result['score']:.4f}"
@@ -25,7 +24,6 @@ def bert_fill_mask():
 
 
 def gpt2_text_generation():
-
     print("\n========== GPT-2 TEXT GENERATION ==========")
 
     generator = pipeline(
@@ -47,9 +45,11 @@ def gpt2_text_generation():
     print("\nGenerated Text:")
     print(results[0]["generated_text"])
 
+    print("\nNote: This quote and attribution are invented by GPT-2. "
+          "It is an example of hallucination, a key LLM limitation.")
+
 
 if __name__ == "__main__":
-
     bert_fill_mask()
 
     gpt2_text_generation()

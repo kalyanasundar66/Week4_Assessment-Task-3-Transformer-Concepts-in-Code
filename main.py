@@ -1,3 +1,6 @@
+
+import numpy as np
+
 from src.single_head_attention import single_head_attention
 from src.multi_head_attention import multi_head_attention
 from src.positional_encoding import plot_positional_encoding
@@ -9,16 +12,12 @@ def main():
     print("TRANSFORMER CONCEPTS IN CODE")
     print("=" * 60)
 
-    X = [
+    X = np.array([
         [1, 0, 1, 0],
         [0, 1, 0, 1],
         [1, 1, 0, 0],
         [0, 0, 1, 1]
-    ]
-
-    import numpy as np
-
-    X = np.array(X, dtype=float)
+    ], dtype=float)
 
     # Task 1: Single-head attention
     print("\n\n1. SINGLE-HEAD SELF-ATTENTION")
