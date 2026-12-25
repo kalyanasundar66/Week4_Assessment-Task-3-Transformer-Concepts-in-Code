@@ -3,7 +3,8 @@ from src.single_head_attention import softmax
 
 
 def multi_head_attention(X):
-
+   
+    # Fixed seed ensures reproducible weights for both attention heads.
     np.random.seed(100)
 
     sequence_length, input_dim = X.shape

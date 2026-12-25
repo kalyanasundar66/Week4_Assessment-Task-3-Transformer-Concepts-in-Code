@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-
+from pathlib import Path
 
 def positional_encoding(position, d_model):
     if position <= 0:
@@ -62,10 +62,17 @@ def plot_positional_encoding():
 
     plt.tight_layout()
 
-    plt.savefig(
-        "outputs/positional_encoding.png",
-        dpi=150
-    )
+    # Save visualization relative to the project root
+    project_root = Path(__file__).resolve().parent.parent
+    output_dir = project_root / "outputs"
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    output_path = output_dir / "positional_encoding.png"
+
+    plt.savefig(output_path, dpi=150)
+
+    print(f"\nVisualization saved successfully: {output_path}")
 
     plt.show()
 

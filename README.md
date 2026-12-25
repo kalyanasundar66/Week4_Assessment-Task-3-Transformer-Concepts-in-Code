@@ -154,6 +154,18 @@ The attention matrix contains four rows and four columns because the input seque
 
 Each row sums to 1.0 because softmax converts the attention scores into probability distributions.
 
+#### Understanding the Attention Matrix
+
+The 4 × 4 attention matrix represents how each token attends to all four tokens in the input sequence.
+
+- Each row represents the attention distribution of one query token.
+- Each column represents a key token receiving attention.
+- Higher values indicate stronger attention between the corresponding query and key.
+- Lower values indicate weaker attention.
+- Every row sums to 1.0 because softmax normalizes the attention scores.
+
+For example, in the first row, the attention weight 0.5918 indicates that the first query token assigns approximately 59.18% of its attention to the fourth key token.
+
 ### 5.2 Multi-Head Attention
 
 Multi-head attention extends single-head self-attention by calculating multiple attention representations independently.
@@ -330,12 +342,12 @@ The exact generated text may vary depending on the model version and generation 
 
 ## 6. Encoder-Only vs Decoder-Only Models
 
-1. Encoder-only models such as BERT use bidirectional self-attention to understand context from both left and right directions.
-2. They are suitable for classification, sentiment analysis, named entity recognition, and fill-mask tasks.
-3. Decoder-only models such as GPT-2 use causal self-attention to predict the next token based on previously available tokens.
-4. They are suitable for text generation, conversational AI, and content completion.
-5. Transformers became widely used for sequence tasks because self-attention enables parallel processing of tokens during training and captures long-range relationships more directly than traditional sequential RNN processing.
-6. Multi-head attention and positional encoding help Transformers represent token relationships and sequence order.
+1. Encoder-only models such as BERT use bidirectional self-attention to understand context from both left and right directions, making them suitable for classification, sentiment analysis, and named entity recognition.
+2. Decoder-only models such as GPT-2 use causal self-attention, predicting the next token based only on previously available tokens.
+3. Encoder-decoder models such as the original Transformer use an encoder to process input and a decoder to generate output, making them useful for sequence-to-sequence tasks such as translation.
+4. Transformers support parallel processing of input tokens during training, unlike traditional RNNs, which process sequences step by step.
+5. Self-attention helps Transformers capture relationships between distant tokens more directly, while RNNs can struggle to preserve long-range information.
+6. Transformers became widely used because of their parallel training and strong context modeling, but RNNs can still be useful in certain lightweight, streaming, or resource-constrained applications.
 
 ## 7. Installation and Setup
 

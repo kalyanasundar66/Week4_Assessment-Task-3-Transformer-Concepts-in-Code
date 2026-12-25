@@ -18,7 +18,8 @@ def single_head_attention(X):
     3. Apply row-wise softmax.
     4. Calculate attention output.
     """
-
+    # Fixed seed ensures reproducible random projection matrices.
+    # Re-running the program produces the same Q, K and V values.
     np.random.seed(42)
 
     sequence_length, input_dim = X.shape
