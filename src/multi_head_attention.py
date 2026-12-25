@@ -1,0 +1,66 @@
+import numpy as np
+from src.single_head_attention import softmax
+
+
+def multi_head_attention(X):
+
+    np.random.seed(100)
+
+    sequence_length, input_dim = X.shape
+
+    num_heads = 2
+    head_dim = 4
+
+    heads = []
+
+    # Create two attention heads
+    for head in range(num_heads):
+
+        Wq = np.random.randn(input_dim, head_dim)
+        Wk = np.random.randn(input_dim, head_dim)
+        Wv = np.random.randn(input_dim, head_dim)
+
+        Q = X @ Wq
+        K = X @ Wk
+        V = X @ Wv
+
+        scores = (Q @ K.T) / np.sqrt(head_dim)
+
+        weights = softmax(scores)
+
+        head_output = weights @ V
+
+        heads.append(head_output)
+
+        print(f"\nHEAD {head + 1} ATTENTION WEIGHTS:")
+        print(np.round(weights, 4))
+
+    # Concatenate two heads
+    concatenated = np.concatenate(heads, axis=1)
+
+    print("\nCONCATENATED OUTPUT:")
+    print(concatenated.shape)
+
+    # Output projection
+    W_output = np.random.randn(
+        num_heads * head_dim, input_dim
+    )
+
+    final_output = concatenated @ W_output
+
+    print("\nFINAL MULTI-HEAD OUTPUT:")
+    print(np.round(final_output, 4))
+
+    return final_output
+
+
+if __name__ == "__main__":
+
+    X = np.array([
+        [1, 0, 1, 0],
+        [0, 1, 0, 1],
+        [1, 1, 0, 0],
+        [0, 0, 1, 1]
+    ], dtype=float)
+
+    multi_head_attention(X)
