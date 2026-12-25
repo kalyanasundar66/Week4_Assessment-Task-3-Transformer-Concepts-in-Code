@@ -52,11 +52,18 @@ def multi_head_attention(X):
     print(np.round(final_output, 4))
 
     # Shape verification
-    assert concatenated.shape == (4, 8), \
-        "Concatenated output shape should be (4, 8)"
+    expected_concatenated_shape = (sequence_length, num_heads * head_dim)
+    expected_final_shape = (sequence_length, input_dim)
 
-    assert final_output.shape == (4, 4), \
-        "Final output shape should be (4, 4)"
+    assert concatenated.shape == expected_concatenated_shape, (
+        f"Expected concatenated shape {expected_concatenated_shape}, "
+        f"got {concatenated.shape}"
+    )
+
+    assert final_output.shape == expected_final_shape, (
+        f"Expected final output shape {expected_final_shape}, "
+        f"got {final_output.shape}"
+    )
 
     print("\nSHAPE VERIFICATION:")
     print("Concatenated Output:", concatenated.shape)
