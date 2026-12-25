@@ -256,7 +256,7 @@ The generated heatmap displays positional encoding values across token positions
 - Colors represent sinusoidal encoding values.
 - Different dimensions have different frequencies.
 - Sine and cosine functions create distinct positional patterns.
-- Higher-frequency dimensions change more slowly across positions.
+- Lower-frequency dimensions change more slowly across positions, while higher-frequency dimensions change more rapidly.
 
 The visualization is saved as:
 
