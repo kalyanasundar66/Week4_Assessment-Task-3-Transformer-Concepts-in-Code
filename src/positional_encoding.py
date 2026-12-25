@@ -3,6 +3,11 @@ import matplotlib.pyplot as plt
 
 
 def positional_encoding(position, d_model):
+    if position <= 0:
+        raise ValueError("Position must be greater than 0")
+
+    if d_model <= 0:
+        raise ValueError("d_model must be greater than 0")
 
     encoding = np.zeros((position, d_model))
 

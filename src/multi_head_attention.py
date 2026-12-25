@@ -51,6 +51,18 @@ def multi_head_attention(X):
     print("\nFINAL MULTI-HEAD OUTPUT:")
     print(np.round(final_output, 4))
 
+    # Shape verification
+    assert concatenated.shape == (4, 8), \
+        "Concatenated output shape should be (4, 8)"
+
+    assert final_output.shape == (4, 4), \
+        "Final output shape should be (4, 4)"
+
+    print("\nSHAPE VERIFICATION:")
+    print("Concatenated Output:", concatenated.shape)
+    print("Final Output:", final_output.shape)
+    print("SUCCESS: Multi-head attention shapes verified!")
+
     return final_output
 
 
