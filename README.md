@@ -2,14 +2,14 @@
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![NumPy](https://img.shields.io/badge/NumPy-Numerical_Computing-013243)
-![Hugging%20Face](https://img.shields.io/badge/Hugging%20Face-Transformers-yellow)
+![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Transformers-yellow)
 ![Status](https://img.shields.io/badge/Status-Completed-success)
 
 ## 1. Project Overview
 
 This project demonstrates the fundamental concepts behind Transformer architecture through practical Python implementations.
 
-The project explores how self-attention calculates relationships between tokens, how multi-head attention captures different relationships, and how positional encoding provides sequence-order information.
+It explores how self-attention calculates relationships between tokens, how multi-head attention creates multiple attention representations, and how positional encoding provides sequence-order information.
 
 It also demonstrates pretrained language models using Hugging Face Transformers:
 
@@ -33,7 +33,7 @@ This project demonstrates important Transformer concepts, implements attention m
 7. Visualize positional encoding using Matplotlib.
 8. Demonstrate BERT fill-mask using Hugging Face.
 9. Demonstrate GPT-2 text generation using Hugging Face.
-10. Explain encoder-only and decoder-only architectures and why Transformers replaced traditional RNN-based approaches.
+10. Explain encoder-only and decoder-only architectures and why Transformers became widely used instead of traditional RNN-based approaches.
 
 ## 3. Technologies Used
 
@@ -47,7 +47,7 @@ This project demonstrates important Transformer concepts, implements attention m
 | BERT | Masked language prediction |
 | GPT-2 | Text generation |
 | Git and GitHub | Version control and project submission |
- 
+
 ## 4. Project Structure
 
 ```text
@@ -75,10 +75,10 @@ Transformer-Concepts-in-Code/
 | File | Description |
 |---|---|
 | `main.py` | Executes the core Transformer demonstrations |
-| `single_head_attention.py` | Implements scaled dot-product self-attention |
-| `multi_head_attention.py` | Implements two-head attention and output projection |
-| `positional_encoding.py` | Generates and visualizes sinusoidal positional encoding |
-| `huggingface_examples.py` | Demonstrates BERT and GPT-2 |
+| `src/single_head_attention.py` | Implements scaled dot-product self-attention |
+| `src/multi_head_attention.py` | Implements two-head attention and output projection |
+| `src/positional_encoding.py` | Generates and visualizes sinusoidal positional encoding |
+| `src/huggingface_examples.py` | Demonstrates BERT and GPT-2 |
 | `requirements.txt` | Contains project dependencies |
 | `outputs/` | Stores generated visualization |
 
@@ -114,7 +114,13 @@ Attention Weights = Softmax(Scores)
 Output = Attention Weights × V
 ```
 
-Here, `d` represents the dimension of the Query and Key vectors.
+Where:
+
+- `Q` represents the Query matrix.
+- `K` represents the Key matrix.
+- `V` represents the Value matrix.
+- `Kᵀ` represents the transpose of the Key matrix.
+- `d` represents the dimension of the Query and Key vectors.
 
 #### Implementation
 
@@ -125,8 +131,9 @@ The implementation uses:
 - Scaled dot-product attention.
 - Numerically stable row-wise softmax.
 - Attention output calculation.
+- Verification that every attention row sums to 1.
 
-#### Expected Output
+#### Observed Output
 
 ```text
 ATTENTION WEIGHTS (4x4):
@@ -161,8 +168,9 @@ This project implements two attention heads.
 4. Calculate the output of each attention head.
 5. Concatenate the two attention outputs.
 6. Apply an output projection matrix.
+7. Verify the concatenated and final output shapes.
 
-#### Concatenation
+#### Output Shapes
 
 Each attention head produces an output of shape:
 
@@ -173,16 +181,29 @@ Each attention head produces an output of shape:
 After concatenating two heads:
 
 ```text
-Concatenated Output: (4, 8)
+CONCATENATED OUTPUT: (4, 8)
 ```
 
 After output projection:
 
 ```text
-Final Output: (4, 4)
+FINAL OUTPUT: (4, 4)
 ```
 
-This demonstrates how multiple attention heads can learn different relationships between tokens.
+#### Shape Verification
+
+```text
+SHAPE VERIFICATION:
+
+Concatenated Output: (4, 8)
+Final Output: (4, 4)
+
+SUCCESS: Multi-head attention shapes verified!
+```
+
+Multiple attention heads allow a Transformer to represent different relationships between tokens through separate attention computations.
+
+**Note:** The projection matrices in this educational implementation are randomly initialized and are not trained.
 
 ### 5.3 Sinusoidal Positional Encoding
 
@@ -209,8 +230,10 @@ PE(pos, 2i+1) = cos(pos / 10000^(2i/d_model))
 Where:
 
 - `pos` represents the token position.
-- `i` represents the embedding dimension index.
+- `i` represents the index of the sine/cosine dimension pair.
 - `d_model` represents the embedding dimension.
+- `2i` represents an even embedding dimension.
+- `2i+1` represents the corresponding odd embedding dimension.
 
 #### Implementation Configuration
 
@@ -222,7 +245,7 @@ Where:
 
 #### Visualization
 
-The generated heatmap displays the positional encoding values across token positions and embedding dimensions.
+The generated heatmap displays positional encoding values across token positions and embedding dimensions.
 
 ![Sinusoidal Positional Encoding](outputs/positional_encoding.png)
 
@@ -233,6 +256,7 @@ The generated heatmap displays the positional encoding values across token posit
 - Colors represent sinusoidal encoding values.
 - Different dimensions have different frequencies.
 - Sine and cosine functions create distinct positional patterns.
+- Higher-frequency dimensions change more slowly across positions.
 
 The visualization is saved as:
 
@@ -268,7 +292,9 @@ Transformers use [MASK] to understand context.
 | languages | 0.0222 |
 | technology | 0.0144 |
 
-The model predicts possible words for the masked position and assigns a probability score to each prediction.
+The model predicts possible words for the masked position and assigns a score to each prediction.
+
+The highest-scoring prediction in this execution was `language`.
 
 ### 5.5 Hugging Face GPT-2 – Text Generation
 
@@ -293,22 +319,23 @@ Artificial intelligence can help businesses
 #### Observed Generated Output
 
 ```text
-Artificial intelligence can help businesses to better
-understand their customers' needs and preferences.
+Artificial intelligence can help businesses to better understand their customers' needs and preferences.
+
+"We're seeing a lot of companies that are looking to automate their processes," said Mark Karpeles, chief executive of the company
 ```
 
 The generated output demonstrates how GPT-2 continues a text sequence based on the supplied prompt.
 
-The exact generated output may vary with generation settings and model execution.
+The exact generated text may vary depending on the model version and generation settings.
 
 ## 6. Encoder-Only vs Decoder-Only Models
 
 1. Encoder-only models such as BERT use bidirectional self-attention to understand context from both left and right directions.
-2. They are suitable for classification, sentiment analysis, named entity recognition and fill-mask tasks.
-3. Decoder-only models such as GPT-2 use causal self-attention to predict the next token based on previous tokens.
-4. They are suitable for text generation, conversational AI and content completion.
-5. Transformers replaced traditional RNN-based approaches in many sequence tasks because self-attention enables parallel processing of tokens during training and captures long-range relationships more directly.
-6. Multi-head attention and positional encoding help Transformers understand token relationships and sequence order.
+2. They are suitable for classification, sentiment analysis, named entity recognition, and fill-mask tasks.
+3. Decoder-only models such as GPT-2 use causal self-attention to predict the next token based on previously available tokens.
+4. They are suitable for text generation, conversational AI, and content completion.
+5. Transformers became widely used for sequence tasks because self-attention enables parallel processing of tokens during training and captures long-range relationships more directly than traditional sequential RNN processing.
+6. Multi-head attention and positional encoding help Transformers represent token relationships and sequence order.
 
 ## 7. Installation and Setup
 
@@ -318,6 +345,8 @@ The exact generated output may vary with generation settings and model execution
 - pip package manager.
 - Git.
 - Internet connection for downloading pretrained Hugging Face models.
+
+The project was successfully executed in a Python 3.14 virtual environment.
 
 ### Step 1: Clone the Repository
 
@@ -394,6 +423,12 @@ transformers
 torch
 ```
 
+Install all dependencies using:
+
+```bash
+pip install -r requirements.txt
+```
+
 ## 10. Expected Project Results
 
 | Component | Expected result | Status |
@@ -414,10 +449,11 @@ torch
 - The attention implementations use randomly initialized projection matrices and are not trained neural network models.
 - The NumPy implementation demonstrates fundamental attention calculations rather than a complete Transformer architecture.
 - The project uses a small sample input sequence for demonstration.
-- The positional encoding implementation uses fixed sequence length and embedding dimensions.
-- BERT and GPT-2 are pretrained models and their predictions or generated text may not always be factually correct.
+- The positional encoding implementation uses fixed sequence length and embedding dimensions for the assignment.
+- BERT and GPT-2 are pretrained models, and their predictions or generated text may not always be factually correct.
 - GPT-2 generation depends on the prompt and generation configuration.
 - Downloading pretrained models requires an internet connection unless the models are already cached locally.
+- Transformers do not eliminate every limitation of RNNs or replace them in every application.
 - This project is an educational demonstration and is not intended for production deployment.
 
 ## 12. Key Learnings
@@ -453,7 +489,7 @@ GitHub: [@kalyanasundar66](https://github.com/kalyanasundar66)
 
 Project Repository:
 
-[Week4 Assessment – Task 3: Transformer Concepts in Code](https://github.com/kalyanasundar66/Week4_Assessment-Task-3-Transformer-Concepts-in-Code)
+[Week 4 Assessment – Task 3: Transformer Concepts in Code](https://github.com/kalyanasundar66/Week4_Assessment-Task-3-Transformer-Concepts-in-Code)
 
 ---
 
